@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Consensus Media Solutions · ICP Intake Questionnaire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-soft: #142540;
+    --cream: #f2ebdd;
+    --cream-soft: #f7f1e6;
+    --coral: #e85c5c;
+    --coral-soft: #f08585;
+    --ink: #1a1a1a;
+    --muted: #555555;
+    --rule: #d8d2c4;
+    --card: #ffffff;
+    --shadow: 0 1px 2px rgba(10, 22, 40, 0.04), 0 12px 40px rgba(10, 22, 40, 0.06);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(232, 92, 92, 0.04), transparent 40%),
+      radial-gradient(circle at 80% 60%, rgba(10, 22, 40, 0.03), transparent 40%);
+    min-height: 100vh;
+  }
+
+  main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 64px 32px 240px;
+  }
+
+  /* ============ HEADER ============ */
+  header.hero { margin-bottom: 56px; }
+
+  .kicker {
+    font-family: "DM Sans", sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    color: var(--coral);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1.title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-variation-settings: "opsz" 144, "SOFT" 30;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .meta-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .meta-line .dot {
+    width: 4px;
+    height: 4px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+
+  /* ============ INTRO CARD ============ */
+  .intro-card {
+    background: var(--card);
+    border-left: 3px solid var(--coral);
+    padding: 32px 36px;
+    margin-bottom: 64px;
+    box-shadow: var(--shadow);
+  }
+
+  .intro-card p {
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .intro-card p.italic {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 0;
+  }
+
+  /* ============ SECTION ============ */
+  section.section { margin-bottom: 80px; }
+
+  h2.section-title {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(28px, 4vw, 36px);
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--navy);
+    margin-bottom: 40px;
+  }
+
+  /* ============ QUESTION ============ */
+  article.question {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  article.question:last-child { border-bottom: none; }
+
+  .qnum {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 400;
+    font-variation-settings: "opsz" 144;
+    font-size: 56px;
+    line-height: 1;
+    color: var(--coral);
+    letter-spacing: -0.04em;
+  }
+
+  .qbody { min-width: 0; }
+
+  .qtext {
+    font-family: "DM Sans", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .qhelper {
+    font-family: "Fraunces", Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+
+  textarea {
+    width: 100%;
+    font-family: "DM Sans", sans-serif;
+    font-size: 16px;
+    color: var(--ink);
+    line-height: 1.6;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    padding: 16px 18px;
+    resize: vertical;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: var(--shadow);
+  }
+
+  textarea:hover { border-color: var(--coral-soft); }
+
+  textarea:focus {
+    outline: none;
+    border-color: var(--coral);
+    box-shadow: 0 0 0 3px rgba(232, 92, 92, 0.15);
+  }
+
+  textarea::placeholder {
+    color: #b8b0a3;
+    font-style: italic;
+  }
+
+  /* ============ SECTION NAV ============ */
+  nav.section-nav {
+    position: fixed;
+    top: 50%;
+    right: 32px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 50;
+  }
+
+  nav.section-nav a {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rule);
+    border: 1.5px solid transparent;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+
+  nav.section-nav a:hover {
+    background: var(--coral);
+    transform: scale(1.4);
+  }
+
+  nav.section-nav a.active {
+    background: var(--coral);
+    width: 14px;
+    border-radius: 4px;
+  }
+
+  nav.section-nav a span {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    background: var(--navy);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  nav.section-nav a:hover span { opacity: 1; }
+
+  /* ============ ACTION BAR ============ */
+  .action-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    color: white;
+    padding: 16px 32px;
+    box-shadow: 0 -2px 24px rgba(10, 22, 40, 0.2);
+    z-index: 100;
+  }
+
+  .action-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .progress-block { flex: 1; min-width: 200px; }
+
+  .progress-label {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+
+  .progress-label .count {
+    color: var(--coral);
+    font-weight: 700;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--coral);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .actions { display: flex; gap: 12px; }
+
+  button {
+    font-family: "DM Sans", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 22px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button.primary { background: var(--coral); color: white; }
+  button.primary:hover { background: #d44a4a; transform: translateY(-1px); }
+  button.ghost { background: transparent; color: white; border: 1px solid rgba(255, 255, 255, 0.3); }
+  button.ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.6); }
+  button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .submit-panel {
+    background: var(--navy);
+    color: white;
+    padding: 40px 36px;
+    margin-top: 48px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .submit-panel p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    max-width: 52ch;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .submit-panel a { color: var(--coral-soft); }
+  .submit-status a { color: var(--coral-soft); text-decoration: underline; }
+
+  .submit-status {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--coral-soft);
+    min-height: 20px;
+  }
+
+  /* ============ SAVE INDICATOR ============ */
+  .save-indicator {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: var(--card);
+    color: var(--navy);
+    padding: 10px 18px;
+    border-left: 3px solid var(--coral);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  .save-indicator.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ============ MOBILE ============ */
+  @media (max-width: 720px) {
+    main { padding: 40px 20px 200px; }
+    article.question {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .qnum { font-size: 32px; line-height: 1; }
+    nav.section-nav { display: none; }
+    .action-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+    .actions { justify-content: stretch; }
+    .actions button { flex: 1; }
+    .intro-card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="section-nav" id="sectionNav">
+  <a href="#s1" data-section="s1"><span>Target Companies</span></a>
+  <a href="#s2" data-section="s2"><span>Trading &amp; Tech</span></a>
+  <a href="#s3" data-section="s3"><span>Personas &amp; Titles</span></a>
+  <a href="#s4" data-section="s4"><span>Signals &amp; Triggers</span></a>
+  <a href="#s5" data-section="s5"><span>Positioning &amp; Proof</span></a>
+  <a href="#s6" data-section="s6"><span>Deal Economics</span></a>
+</nav>
+
+<div class="save-indicator" id="saveIndicator">✓ Saved</div>
+
+<main>
+
+  <header class="hero">
+    <div class="kicker">Outbound Strategy Bulletin · Dream Giant</div>
+    <h1 class="title">Consensus Media Solutions</h1>
+    <div class="meta-line">
+      <span>ICP Intake Questionnaire</span>
+      <span class="dot"></span>
+      <span>May 2026</span>
+    </div>
+  </header>
+
+  <div class="intro-card">
+    <p>Your answers build your ICP from the ground up. The intelligence brief Rob put together is our starting hypothesis. This questionnaire replaces our guesses with your real-world customer knowledge. The ICP we build in Apollo (firmographics, titles, geography) and the messaging layer we use in outbound (positioning, proof, triggers, anti-targets) come directly from what you write below.</p>
+    <p class="italic">Specificity wins. Vague answers produce vague targeting, which produces the wrong leads. Consensus is early-stage, so it's fine to draw on prior conversations, pilot discussions, or what you saw work at ICON. If you don't know an answer yet, leave it blank and we'll dig in on the kickoff call, but don't fill anything in unless it's true. Your progress saves automatically.</p>
+  </div>
+
+  <form id="icpForm">
+
+    <!-- ============ SECTION 1 ============ -->
+    <section class="section" id="s1">
+      <h2 class="section-title">Target Companies</h2>
+
+      <article class="question">
+        <div class="qnum">01</div>
+        <div class="qbody">
+          <div class="qtext">Walk us through your earliest customers, pilots, or the conversations you'd most want to clone.</div>
+          <div class="qhelper">Whether you have 5 paying customers, 2 pilots, or just a list of conversations that felt like a great fit, name them. What they do, how they came to you, why it clicked. This is the most important answer on the page. Everything downstream builds from this.</div>
+          <textarea data-q="1" rows="7" placeholder="Start with the conversation that felt most like a clone-worthy fit..."></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">02</div>
+        <div class="qbody">
+          <div class="qtext">What's the revenue range of agencies you're targeting? Of brands?</div>
+          <div class="qhelper">Different for self-serve (agencies) vs managed service (brands). Give the floor, ceiling, and sweet spot for each. The brief hypothesizes $2M to $30M for agencies and $10M to $500M for brands, but tell us what you've actually seen.</div>
+          <textarea data-q="2" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">03</div>
+        <div class="qbody">
+          <div class="qtext">How many employees do your ideal agencies and brands have?</div>
+          <div class="qhelper">Agency and brand headcounts run different profiles. Give us the range for each, and where the deal feels easiest to land. Tiny shops vs 100-person agencies behave differently.</div>
+          <textarea data-q="3" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">04</div>
+        <div class="qbody">
+          <div class="qtext">For brand-side prospects, what level of programmatic spend signals real fit?</div>
+          <div class="qhelper">Annual ad spend, monthly burn, programmatic-specific spend (vs total media). What's the floor where Consensus is worth the deal-setup time?</div>
+          <textarea data-q="4" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">05</div>
+        <div class="qbody">
+          <div class="qtext">Where are your target customers actually located? Cities, regions?</div>
+          <div class="qhelper">NYC, LA, Chicago, Atlanta, Austin are the standard media cities, but where do YOUR conversations and relationships actually concentrate? Where would you fly in person tomorrow?</div>
+          <textarea data-q="5" rows="3"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">06</div>
+        <div class="qbody">
+          <div class="qtext">How do you split focus between agencies (self-serve) and brands (managed service) in the first 12 months?</div>
+          <div class="qhelper">70/30 agency-heavy? 50/50? Where do you want outbound to push hardest, and where will the early revenue come from? Agencies close faster but spend less. Brands close slower but anchor a bigger contract. Tell us how to weight effort.</div>
+          <textarea data-q="6" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">07</div>
+        <div class="qbody">
+          <div class="qtext">Rank your target verticals from sharpest fit to weakest.</div>
+          <div class="qhelper">Auto, healthcare and pharma, financial services, multicultural, retail, telecom, home services, real estate. Rank in order. Which is the wedge you want to lead with, and which can wait? CodeVoyant's ZIP-level edge is sharpest in some of these.</div>
+          <textarea data-q="7" rows="5"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">08</div>
+        <div class="qbody">
+          <div class="qtext">Where is the wrong fit? Industries or company types to skip entirely?</div>
+          <div class="qhelper">Be specific. 'B2B SaaS with no consumer media spend.' 'Pure e-comm running only Meta and Google.' 'Holding company shops with internal trading desk mandates.' What patterns kill the deal before it starts?</div>
+          <textarea data-q="8" rows="4"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SECTION 2 ============ -->
+    <section class="section" id="s2">
+      <h2 class="section-title">Trading and Technical Environment</h2>
+
+      <article class="question">
+        <div class="qnum">09</div>
+        <div class="qbody">
+          <div class="qtext">What DSPs do your best agency prospects already trade on?</div>
+          <div class="qhelper">The Trade Desk, DV360, Amazon DSP, Xandr, Basis, StackAdapt, MediaMath. List them in order of how often you see them in conversations. The DSP they use is our hook into the cold open, since Consensus Direct activates inside their existing seat.</div>
+          <textarea data-q="9" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">10</div>
+        <div class="qbody">
+          <div class="qtext">For brand-side prospects, what's their typical programmatic setup when you walk in?</div>
+          <div class="qhelper">Fully agency-managed, partially in-house, fully insourced, or somewhere in between? Each posture changes the pitch. In-housing brands are your sweet spot for managed service. Agency-managed brands need a different door.</div>
+          <textarea data-q="10" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">11</div>
+        <div class="qbody">
+          <div class="qtext">What signals on a prospect's profile tell you they actually get programmatic at a deep level?</div>
+          <div class="qhelper">TTD certifications, AdExchanger or Digiday comment activity, Programmatic IO or Beeler.Tech speaker history, posts about supply path optimization or cookie deprecation. The signals that say 'this person will understand the pitch in the first sentence.'</div>
+          <textarea data-q="11" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">12</div>
+        <div class="qbody">
+          <div class="qtext">What signals tell you a prospect is TOO sophisticated, or too locked in, to need Consensus?</div>
+          <div class="qhelper">Internal trading desk with proprietary cohort tools? Holding company shop with locked vendor terms? Existing partnership with Audigent or Permutive? List the patterns where you can't insert, so we don't burn cycles on the wrong fits.</div>
+          <textarea data-q="12" rows="4"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SECTION 3 ============ -->
+    <section class="section" id="s3">
+      <h2 class="section-title">Personas and Titles</h2>
+
+      <article class="question">
+        <div class="qnum">13</div>
+        <div class="qbody">
+          <div class="qtext">On the agency side, who actually writes the check? Title and seniority.</div>
+          <div class="qhelper">VP of Programmatic? Head of Trading? Founder-CEO at smaller shops? We want the actual buyer with spend authority, not just someone who'd take a meeting. If it varies by agency size, tell us where the line moves.</div>
+          <textarea data-q="13" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">14</div>
+        <div class="qbody">
+          <div class="qtext">On the brand side, who writes the check?</div>
+          <div class="qhelper">CMO at smaller brands? Director of Media? VP of Digital Marketing? At what company size does each role even exist? Tell us where decision-making sits across the brand profile range.</div>
+          <textarea data-q="14" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">15</div>
+        <div class="qbody">
+          <div class="qtext">Who plays the multiplier role? The person not signing the check but pulling you in.</div>
+          <div class="qhelper">An agency programmatic trader who'd recommend you to their director. An in-house media buyer who'd surface you to their CMO. An adtech consultant who'd plug you into 5 of their clients. Who do we pitch FOR the influence, not the budget?</div>
+          <textarea data-q="15" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">16</div>
+        <div class="qbody">
+          <div class="qtext">Seniority floor. Lowest title worth pitching.</div>
+          <div class="qhelper">Manager? Director only? VP only? Goes too low and meeting volume eats Chris's calendar without producing decisions. Goes too high and the deck-jockey-in-chief filters you out before a real trader sees the pitch.</div>
+          <textarea data-q="16" rows="3"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">17</div>
+        <div class="qbody">
+          <div class="qtext">Titles that look right but never convert. Who to filter out.</div>
+          <div class="qhelper">'Performance marketing' people who just buy paid search. 'Digital marketing managers' who actually mean social. Junior media planners. List the title patterns that look like prospects on paper but won't move a deal.</div>
+          <textarea data-q="17" rows="4"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SECTION 4 ============ -->
+    <section class="section" id="s4">
+      <h2 class="section-title">Signals and Triggers</h2>
+
+      <article class="question">
+        <div class="qnum">18</div>
+        <div class="qbody">
+          <div class="qtext">Think about every fit conversation you've had so far. What was the trigger that pulled them toward you?</div>
+          <div class="qhelper">Did an agency just lose a CTV pitch? Did a brand just bring buying in-house? Did a consultant just lose a client over inventory? Walk through what's actually been the catalyst, even in early/casual conversations. This becomes how we time outreach.</div>
+          <textarea data-q="18" rows="7"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">19</div>
+        <div class="qbody">
+          <div class="qtext">If we handed you a list of 100 agencies and 100 brands tomorrow, what 3 to 5 signals on the page would tell you which to call this week vs which can wait?</div>
+          <div class="qhelper">Examples: 'open req for Programmatic Trader,' 'announced in-housing in last 60 days,' 'public LinkedIn post about scale erosion,' 'recent new client announcement in auto.' These become the scoring rules in Clay that tier your list.</div>
+          <textarea data-q="19" rows="6"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">20</div>
+        <div class="qbody">
+          <div class="qtext">Are there time windows in the year where outreach lands harder?</div>
+          <div class="qhelper">Annual upfronts? Q4 planning? End-of-fiscal-year for auto or pharma? Pre-Programmatic IO conference cycles? When does urgency spike for your verticals? Helps us pace campaigns.</div>
+          <textarea data-q="20" rows="3"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SECTION 5 ============ -->
+    <section class="section" id="s5">
+      <h2 class="section-title">Positioning and Proof</h2>
+
+      <article class="question">
+        <div class="qnum">21</div>
+        <div class="qbody">
+          <div class="qtext">Name every account, pilot, prior client, or published methodology we can reference in outreach.</div>
+          <div class="qhelper">Format: 'CodeVoyant Hispanic streamer methodology, published case for Spanish-dominant ZIP targeting.' Consensus is new, so lean on Chris's ICON International campaigns, named pilots, and any methodology that's been publicly documented. What can we credibly cite without overstating?</div>
+          <textarea data-q="21" rows="7"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">22</div>
+        <div class="qbody">
+          <div class="qtext">In your prospects' actual words, how do they describe the problem you solve?</div>
+          <div class="qhelper">The phrase a trader uses at 3pm when scale is dying. The complaint a media director makes about black-box vendors. 'Our CPMs are out of control.' 'The audience data feels generic.' Give us the trigger language we should mirror. Outreach in their words sounds like a peer. Outreach in yours sounds like a vendor.</div>
+          <textarea data-q="22" rows="6"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">23</div>
+        <div class="qbody">
+          <div class="qtext">When a prospect first reaches out, what do they say their problem is? How does that differ from the deeper structural issue Consensus actually solves?</div>
+          <div class="qhelper">Example: prospect says 'we need better CTV scale.' Structural issue: 'their DSP filter stack erodes inventory before activation, and they're solving downstream instead of upstream.' We need both for outreach: the stated complaint to open with, the structural diagnosis to follow up with.</div>
+          <textarea data-q="23" rows="5"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">24</div>
+        <div class="qbody">
+          <div class="qtext">Chris's bio, in his own words. What earns immediate credibility with a VP of Programmatic on first contact?</div>
+          <div class="qhelper">Specific ICON International roles and years, named campaigns or clients (with permission), conference speaking, AdExchanger contributions, certifications. Don't be modest. Operators buy from operators. This is the credibility opener for every cold message.</div>
+          <textarea data-q="24" rows="6"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">25</div>
+        <div class="qbody">
+          <div class="qtext">Who do you compete against, and how do you win?</div>
+          <div class="qhelper">Audigent? Lotame? Permutive? Adelaide? Eyeota? Holding company internal trading desks? Name the top 3 you actually see in deals, with a one-line beat for each. What does Consensus do that they don't?</div>
+          <textarea data-q="25" rows="5"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">26</div>
+        <div class="qbody">
+          <div class="qtext">Who do you lose to, and why?</div>
+          <div class="qhelper">Honest answer. Where does Consensus get out-positioned today? An incumbent vendor with locked contracts? A bigger DMP brand with more proof points? This saves us from chasing deals you'd lose anyway.</div>
+          <textarea data-q="26" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">27</div>
+        <div class="qbody">
+          <div class="qtext">Describe an agency or brand that LOOKS like a great fit on paper but is actually the wrong customer.</div>
+          <div class="qhelper">The pattern that fools us. 'Active programmatic agency but actually a TTD-exclusive shop with no PMP latitude.' 'Mid-market brand spending on programmatic but actually all DSP-direct with no audience layer needed.' Save us a quarter chasing the wrong logos.</div>
+          <textarea data-q="27" rows="4"></textarea>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ SECTION 6 ============ -->
+    <section class="section" id="s6">
+      <h2 class="section-title">Deal Economics and Outbound</h2>
+
+      <article class="question">
+        <div class="qnum">28</div>
+        <div class="qbody">
+          <div class="qtext">Pricing model and deal economics.</div>
+          <div class="qhelper">Self-serve agency access: per deal? per cohort? subscription? Managed service: % of media spend? flat fee? retainer? Pilot pricing, minimum spend, contract length. What you've actually charged or what you've tested with early prospects. Range from smallest to largest.</div>
+          <textarea data-q="28" rows="5"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">29</div>
+        <div class="qbody">
+          <div class="qtext">What does a prospect say in the first call that tells you they're a real buyer vs a tire-kicker?</div>
+          <div class="qhelper">The signal that makes you lean in. 'We have a media test budget approved for next quarter.' 'Our agency is dropping the ball on CTV reach.' 'I'm responsible for ROAS and have sign-off up to $X.' This becomes the SQL qualification rule. Without it we'll book meetings that waste Chris's time.</div>
+          <textarea data-q="29" rows="5"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">30</div>
+        <div class="qbody">
+          <div class="qtext">What's a realistic sales cycle from first meeting to first activation?</div>
+          <div class="qhelper">Likely different for each motion. Agency self-serve (pilot one deal ID, fastest). Brand managed service (full contract, slowest). Consultant white-label (somewhere in between). Give your best estimate, even if it's early-stage guess work based on prior experience.</div>
+          <textarea data-q="30" rows="4"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">31</div>
+        <div class="qbody">
+          <div class="qtext">What outbound channels have you tried, and what's worked so far?</div>
+          <div class="qhelper">LinkedIn DMs and content, cold email, AdTech Slack communities, Programmatic IO and Beeler.Tech in-person, partner intros, paid? Be specific: what's produced real conversations, what's burned time, what's untested.</div>
+          <textarea data-q="31" rows="6"></textarea>
+        </div>
+      </article>
+
+      <article class="question">
+        <div class="qnum">32</div>
+        <div class="qbody">
+          <div class="qtext">What's the lowest-friction CTA that gets the first meeting?</div>
+          <div class="qhelper">'Free Cohort360 audience build for one campaign?' 'CodeVoyant geo analysis of their top 5 ZIPs?' '30-min audit of their last 90 days of programmatic spend?' What feels like a no-brainer first ask for an agency? For a brand? For a consultant?</div>
+          <textarea data-q="32" rows="4"></textarea>
+        </div>
+      </article>
+    </section>
+
+  </form>
+
+    <section class="submit-panel" aria-label="Submit answers">
+      <p>Once all questions are answered, submit them to the Google Sheet. Answers appear on the <strong>Dreamgiant</strong> tab in <a href="https://docs.google.com/spreadsheets/d/1yIAM4hwTYB8g0kjriDcEC03el5W1q9aHV-0MriShqT4/edit" target="_blank" rel="noopener">Dream Giant Clients Answers</a>.</p>
+      <button type="button" class="primary" id="submitToSheetBtn">Submit To Google Sheet</button>
+      <div id="submitStatus" class="submit-status"></div>
+    </section>
+
+</main>
+
+<div class="action-bar">
+  <div class="action-inner">
+    <div class="progress-block">
+      <div class="progress-label"><span class="count" id="progressCount">0</span> of 32 answered</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="submitToSheetBtnBar">Submit To Google Sheet</button>
+      <button type="button" class="ghost" id="downloadBtn">Download Answers</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "consensus_media_icp_intake_v1";
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyukHWvC5Og6RMTC-u5AJeVHXngHqz2z7WEIrUISM5YJYsyBe1c8-QP-8orgHZfuA6d/exec";
+  const SHEET_TAB_NAME = "Dreamgiant";
+
+  const QUESTION_DATA = [];
+  document.querySelectorAll("article.question").forEach((el) => {
+    const num = el.querySelector(".qnum").textContent.trim();
+    const text = el.querySelector(".qtext").textContent.trim();
+    const ta = el.querySelector("textarea");
+    QUESTION_DATA.push({ num, text, qid: ta.dataset.q, el: ta });
+  });
+
+  const SECTION_TITLES = {};
+  document.querySelectorAll("section.section").forEach((sec) => {
+    const id = sec.id;
+    const title = sec.querySelector(".section-title").textContent.trim();
+    SECTION_TITLES[id] = title;
+    sec.querySelectorAll("textarea").forEach((ta) => {
+      ta.dataset.section = title;
+    });
+  });
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      Object.entries(saved).forEach(([qid, val]) => {
+        const ta = document.querySelector(`textarea[data-q="${qid}"]`);
+        if (ta) ta.value = val;
+      });
+    } catch (e) { console.warn("Restore failed", e); }
+  }
+
+  function collect() {
+    const out = {};
+    document.querySelectorAll("textarea").forEach((ta) => {
+      if (ta.value.trim()) out[ta.dataset.q] = ta.value;
+    });
+    return out;
+  }
+
+  let saveTimer = null;
+  const indicator = document.getElementById("saveIndicator");
+
+  function save() {
+    try {
+      const data = collect();
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      indicator.classList.add("visible");
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => indicator.classList.remove("visible"), 1400);
+    } catch (e) { console.warn("Save failed", e); }
+  }
+
+  let debounce = null;
+  document.querySelectorAll("textarea").forEach((ta) => {
+    ta.addEventListener("input", () => {
+      updateProgress();
+      clearTimeout(debounce);
+      debounce = setTimeout(save, 600);
+    });
+  });
+
+  function updateProgress() {
+    const total = QUESTION_DATA.length;
+    const filled = QUESTION_DATA.filter(q => q.el.value.trim().length > 0).length;
+    document.getElementById("progressCount").textContent = filled;
+    document.getElementById("progressFill").style.width = (filled / total * 100) + "%";
+  }
+
+  function buildExportText() {
+    const lines = [];
+    lines.push("Consensus Media Solutions · ICP Intake Questionnaire");
+    lines.push("Submitted: " + new Date().toLocaleString());
+    lines.push("=".repeat(64));
+    lines.push("");
+
+    let currentSection = null;
+    QUESTION_DATA.forEach((q) => {
+      const section = q.el.dataset.section;
+      if (section !== currentSection) {
+        lines.push("");
+        lines.push("");
+        lines.push("── " + section.toUpperCase() + " ──");
+        lines.push("");
+        currentSection = section;
+      }
+      lines.push(q.num + ". " + q.text);
+      const answer = q.el.value.trim() || "[not answered]";
+      lines.push("");
+      lines.push(answer);
+      lines.push("");
+      lines.push("─".repeat(64));
+    });
+    return lines.join("\n");
+  }
+
+  document.getElementById("downloadBtn").addEventListener("click", () => {
+    const text = buildExportText();
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Consensus_Media_ICP_Answers_" + new Date().toISOString().slice(0, 10) + ".txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  function collectAnswers() {
+    return QUESTION_DATA.map((q) => ({
+      questionNumber: q.num,
+      questionText: q.text,
+      answer: q.el.value.trim() || ""
+    }));
+  }
+
+  let hasSubmitted = false;
+
+  async function submitToGoogleSheet() {
+    if (hasSubmitted) return;
+
+    const statusEl = document.getElementById("submitStatus");
+    const buttons = [
+      document.getElementById("submitToSheetBtn"),
+      document.getElementById("submitToSheetBtnBar")
+    ].filter(Boolean);
+
+    if (!APPS_SCRIPT_URL) {
+      statusEl.textContent = "Submit URL not configured yet.";
+      return;
+    }
+
+    buttons.forEach((btn) => {
+      btn.disabled = true;
+      btn.textContent = "Submitting...";
+    });
+    statusEl.textContent = "Submitting to Google Sheet...";
+
+    try {
+      const payload = {
+        tabName: SHEET_TAB_NAME,
+        submittedAt: new Date().toISOString(),
+        pageTitle: document.title || "Consensus Media Solutions · ICP Intake Questionnaire",
+        answers: collectAnswers()
+      };
+
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      hasSubmitted = true;
+      statusEl.textContent = "Submitted successfully. Check the Dreamgiant tab in Google Sheets.";
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        btn.textContent = "Submitted";
+      });
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    } catch (error) {
+      console.error("Consensus Media submit failed:", error);
+      statusEl.textContent = "Submission failed. Check Web App deployment and permissions.";
+      buttons.forEach((btn) => {
+        btn.disabled = false;
+        btn.textContent = "Submit To Google Sheet";
+      });
+    }
+  }
+
+  document.getElementById("submitToSheetBtn").addEventListener("click", submitToGoogleSheet);
+  document.getElementById("submitToSheetBtnBar").addEventListener("click", submitToGoogleSheet);
+
+  const navLinks = document.querySelectorAll("nav.section-nav a");
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(link => {
+          link.classList.toggle("active", link.dataset.section === id);
+        });
+      }
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+
+  document.querySelectorAll("section.section").forEach(sec => observer.observe(sec));
+
+  load();
+  updateProgress();
+</script>
+
+</body>
+</html>
